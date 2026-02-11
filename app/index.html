@@ -1,13 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="https://openlayers.org/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Using OpenLayers with Vite</title>
-  </head>
-  <body>
-    <div id="map"></div>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les sites UNESCO dans le monde</title> <!-- titre affiché dans l'onglet du navigateur -->
+</head>
+<body>
+    <div id="map">
+        <div class="map-title">
+            <h1>Les sites UNESCO dans le monde</h1> <!-- titre de la carte -->
+        </div>
+        
+        <div class="unesco-logo"> <!-- logo UNESCO en bas à droite -->
+            <img src="/unesco.jpg" alt="UNESCO Logo">
+        </div>
+        
+        <div class="basemap-control"> <!-- fonds de carte -->
+            <button class="basemap-btn active" data-basemap="osm">OSM</button>
+            <button class="basemap-btn" data-basemap="terrain">Terrain</button>
+            <button class="basemap-btn" data-basemap="toner">Toner</button>
+            <button class="basemap-btn" data-basemap="light">Light</button>
+        </div>
+        
+        <div class="category-control">
+            <h4>Catégories</h4> <!-- boutons de type radio pour les différentes catégories de sites -->
+            <label>
+                <input type="radio" name="category" value="" checked> Toutes
+            </label>
+            <label>
+                <input type="radio" name="category" value="Cultural"> 
+                <span class="color-dot cultural"></span> Culturel
+            </label>
+            <label>
+                <input type="radio" name="category" value="Natural"> 
+                <span class="color-dot natural"></span> Naturel
+            </label>
+            <label>
+                <input type="radio" name="category" value="Mixed"> 
+                <span class="color-dot mixed"></span> Mixte
+            </label>
+        </div>
+        
+        <div class="layer-control"> <!-- sélection des différentes couches -->
+            <h4>Affichage</h4>
+            <label>
+                <input type="checkbox" id="toggle-pays" checked> Pays
+            </label>
+            <label>
+                <input type="checkbox" id="toggle-sites" checked> Sites UNESCO
+            </label>
+        </div>
+        
+        <div class="pays-legend"> <!-- régions du monde -->
+            <h4>Régions du monde</h4>
+            <button class="region-btn" data-region="africa">
+                <span class="region-color africa"></span> Afrique
+            </button>
+            <button class="region-btn" data-region="americas">
+                <span class="region-color americas"></span> Amériques
+            </button>
+            <button class="region-btn" data-region="asia">
+                <span class="region-color asia"></span> Asie
+            </button>
+            <button class="region-btn" data-region="europe">
+                <span class="region-color europe"></span> Europe
+            </button>
+            <button class="region-btn" data-region="oceania">
+                <span class="region-color oceania"></span> Océanie
+            </button>
+            <button class="region-btn" data-region="world">
+                Vue mondiale
+            </button>
+        </div>
+        
+        <div class="search-control"> <!-- espace pour chercher un site en particulier -->
+            <h4>Rechercher un site</h4>
+            <input type="text" id="site-search" placeholder="Tapez un nom..." />
+            <select id="site-select">
+                <option value="">Chargement...</option>
+            </select>
+        </div>
+        
+        <div id="info-popup" class="info-popup" style="display: none;"> <!-- popup -->
+            <button class="close-popup">×</button>
+            <div id="popup-content"></div>
+        </div>
+    </div>
+
     <script type="module" src="./main.js"></script>
-  </body>
+</body>
 </html>

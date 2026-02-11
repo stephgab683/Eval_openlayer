@@ -1,2 +1,11 @@
 # GeoServer security
 /geoserver/opt/security
+geoserver/opt/data/
+geoserver/opt/global.xml
+geoserver/opt/gwc-layers/
+geoserver/opt/layouts/
+geoserver/opt/legendsamples/
+geoserver/opt/logs/
+geoserver/opt/workspaces/
+app/node_modules/
+app/dist/
